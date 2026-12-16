@@ -18,6 +18,7 @@ if (viewer.showModal) {
 
 // Load only the requested page. The full searchable PDF is always linked.
 const report = document.querySelector("#rapport details");
+const documentKind = report.dataset.kind || "Projektrapport";
 const reader = report.querySelector(".reader");
 const pdf = document.querySelector(".pdf-link");
 const total = Number(report.dataset.pages);
@@ -37,7 +38,13 @@ function showPage(number) {
   previous.disabled = number === 1;
   next.disabled = number === total;
   sheet.alt =
-    "Rapport " + report.dataset.code + ", sida " + number + " av " + total;
+    documentKind +
+    " " +
+    report.dataset.code +
+    ", sida " +
+    number +
+    " av " +
+    total;
   sheet.src =
     "../rapporter/sidor/" + report.dataset.code + "/" + number + ".webp";
   paper.scrollTo(0, 0);
@@ -46,7 +53,7 @@ function initReader() {
   if (nativePDF) {
     const frame = document.createElement("iframe");
     frame.src = pdf.href;
-    frame.title = "Projektrapport " + report.dataset.code;
+    frame.title = documentKind + " " + report.dataset.code;
     const fallback = document.createElement("button");
     fallback.textContent = "Byt till sidvisning";
     fallback.onclick = () => {

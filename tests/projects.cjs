@@ -27,14 +27,15 @@ async function audit(browser, width) {
   };
   await page.goto(home + "#projekt");
   const cards = page.locator(".project-card h3 a");
-  assert.equal(await cards.count(), 5);
+  assert.equal(await cards.count(), 6);
   await page.waitForTimeout(300);
   await snapshot("projects");
-  for (let i = 0; i < 5; i++) {
+  for (let i = 0; i < (await cards.count()); i++) {
     const title = await cards.nth(i).innerText();
     await cards.nth(i).click();
     assert.equal(await page.locator("h1").innerText(), title);
     if (!i) await snapshot("case");
+    if (i === 5) await snapshot("mamn50");
     assert.ok(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,
@@ -53,13 +54,20 @@ async function audit(browser, width) {
         code + ".pdf",
       ),
     );
+    if (code === "MAMN50") {
+      assert.equal(pages, 41);
+      assert.equal(
+        await report.locator("summary").innerText(),
+        "Visa presentationen",
+      );
+    }
     await page.locator("summary").click();
     if (width >= 900 && home.startsWith("http")) {
       await page.waitForSelector("iframe");
       await page.waitForTimeout(650);
-      if (!i) {
+      if (!i || code === "MAMN50") {
         await page.locator("iframe").scrollIntoViewIfNeeded();
-        await snapshot("pdf");
+        await snapshot(code + "-pdf");
       }
       await page.getByText("Byt till sidvisning").click();
     }

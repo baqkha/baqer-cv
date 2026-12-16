@@ -63,7 +63,7 @@ async function audit(browser, width) {
     );
     await snapshot(id);
     if (id === "projekt")
-      assert.equal(await section.locator("article").count(), 5);
+      assert.equal(await section.locator("article").count(), 6);
     if (id === "erfarenhet") {
       const older = section.locator("details").nth(2);
       await older.locator("summary").press("Enter");

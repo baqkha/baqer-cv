@@ -9,9 +9,7 @@
   position: relative;
   padding: 0 24px 24px;
 }
-.project-card:nth-child(-n + 2) {
-  grid-column: span 3;
-}
+
 .project-card:focus-within,
 .project-card:hover {
   border-color: #b8843f;
@@ -40,13 +38,11 @@
   object-fit: cover;
   transition: transform 0.5s;
 }
-.project-card:nth-child(-n + 2) .cover,
-.project-card:nth-child(-n + 2) img {
-  height: 224px;
-}
+
 .project-card:nth-child(2) img,
 .project-card:nth-child(3) img,
-.project-card:nth-child(4) img {
+.project-card:nth-child(4) img,
+.project-card:nth-child(6) img {
   object-fit: contain;
   padding: 16px;
   filter: drop-shadow(0 6px 6px #37211122);
