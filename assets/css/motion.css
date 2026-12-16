@@ -1,0 +1,75 @@
+@media (prefers-reduced-motion: no-preference) {
+  .portrait,
+  h1,
+  .hero p,
+  .actions,
+  .place {
+    animation: rise 0.85s cubic-bezier(0.18, 0.85, 0.29, 1.08) backwards;
+  }
+  .portrait {
+    animation-duration: 1.05s;
+    animation-delay: 0.06s;
+    --lift: 95px;
+  }
+  h1 {
+    animation-delay: 0.12s;
+    --lift: 60px;
+  }
+  .hero p {
+    animation-delay: 0.24s;
+  }
+  .actions {
+    animation-delay: 0.33s;
+  }
+}
+@keyframes rise {
+  from {
+    transform: translateY(var(--lift, 28px)) scale(0.965);
+    opacity: 0;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero aside {
+    animation: rise 0.75s 0.45s ease-out backwards;
+  }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(25px) scale(0.98);
+  transition:
+    opacity 0.55s,
+    transform 0.68s cubic-bezier(0.15, 0.83, 0.3, 1.12);
+}
+.reveal.visible,
+.reveal:focus-within {
+  opacity: 1;
+  transform: none;
+}
+@media (min-width: 901px) {
+  .grid article:nth-child(2) {
+    transition-delay: 0.09s;
+  }
+  .grid article:nth-child(3) {
+    transition-delay: 0.18s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

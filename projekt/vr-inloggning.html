@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Inloggning i VR – Baqer Khafaja</title>
+    <meta
+      name="description"
+      content="Hur skriver man ett lösenord när tangentbordet svävar i luften? Vi undersökte om det går att välja tecken genom att röra handen över fyra zoner."
+    />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/motion.css" />
+    <link rel="stylesheet" href="../assets/css/projects.css" />
+    <script src="../assets/js/project.js" defer></script>
+  </head>
+  <body class="case">
+    <header>
+      <div class="bar wrap">
+        <a class="brand" href="../index.html" aria-label="Baqer Khafaja"
+          >BK<span>.</span></a
+        ><a href="../index.html#projekt">← Alla projekt</a
+        ><a href="#rapport">Rapport ↓</a>
+      </div>
+    </header>
+    <main>
+      <div class="opening">
+        <div class="wrap">
+          <div>
+            <b>LTH · MAMN40</b>
+            <h1>Inloggning i VR</h1>
+            <p>
+              Hur skriver man ett lösenord när tangentbordet svävar i luften? Vi
+              undersökte om det går att välja tecken genom att röra handen över
+              fyra zoner.
+            </p>
+            <strong>Interaktionsdesign · Unity</strong>
+          </div>
+          <aside>
+            <h2>Min roll</h2>
+            <p>
+              Jag undersökte tidigare forskning om autentisering i VR och skrev
+              rapportens metodkapitel. Jag beskrev också hur vår prototyp
+              fungerade i Unity och utvärderade användbarheten. En annan
+              gruppmedlem stod för själva implementationen i Unity.
+            </p>
+          </aside>
+        </div>
+      </div>
+      <div class="wrap">
+        <section class="chapter">
+          <div>
+            <h2>Från tangentbord till rörelse</h2>
+            <p>
+              På ett vanligt tangentbord kan fingrarna hitta tillbaka till samma
+              position. I en virtuell miljö behöver användaren i stället rikta
+              handen mot en tangent utan att känna var den börjar eller slutar.
+              För ett lösenord räcker ett enda fel för att inloggningen ska
+              misslyckas.
+            </p>
+            <p>
+              Vi började med att undersöka alternativa sätt att mata in tecken.
+              I stället för att visa hela tangentbordet samtidigt placerade vi
+              ett tecken i mitten och lät användaren flytta andra tecken dit.
+              Den tidiga prototypen i Figma hjälpte oss att diskutera vad som
+              skulle synas i varje läge.
+            </p>
+          </div>
+          <figure>
+            <a
+              class="enlarge"
+              href="../assets/images/projects/MAMN40-0.webp"
+              aria-label="Förstora bild från sida 17"
+              ><img
+                src="../assets/images/projects/MAMN40-0.webp"
+                width="1451"
+                height="737"
+                alt="Den tidiga prototypen visar bokstaven A i mitten, med angränsande bokstäver, siffror och symboler runt omkring."
+                loading="lazy"
+              /><span aria-hidden="true">＋</span></a
+            >
+            <figcaption>
+              Den tidiga prototypen visar bokstaven A i mitten, med angränsande
+              bokstäver, siffror och symboler runt omkring.
+              <b>Rapporten, s. 17</b>
+            </figcaption>
+          </figure>
+        </section>
+        <section class="chapter">
+          <div>
+            <h2>Fyra zoner och ett aktivt val</h2>
+            <p>
+              I Unity-versionen rör användaren handen åt vänster, höger, uppåt
+              eller nedåt för att bläddra mellan tecken. En vibration bekräftar
+              rörelsen. Bara tecknet i mitten går att välja, vilket gör det
+              viktigt att användaren ser vilket tecken som är aktivt.
+            </p>
+            <p>
+              När vi provade lösningen under presentationen reagerade deltagarna
+              olika på hastigheten. För en person var styrningen så känslig att
+              den ledde till oavsiktliga val. En annan tyckte att det gick för
+              långsamt att ta sig från A till P.
+            </p>
+          </div>
+          <figure>
+            <a
+              class="enlarge"
+              href="../assets/images/projects/MAMN40-1.webp"
+              aria-label="Förstora bild från sida 18"
+              ><img
+                src="../assets/images/projects/MAMN40-1.webp"
+                width="1451"
+                height="1455"
+                alt="I Unity-prototypen ligger mellanslag i centrum. De övriga rutorna visar vad som går att bläddra fram."
+                loading="lazy"
+              /><span aria-hidden="true">＋</span></a
+            >
+            <figcaption>
+              I Unity-prototypen ligger mellanslag i centrum. De övriga rutorna
+              visar vad som går att bläddra fram. <b>Rapporten, s. 18</b>
+            </figcaption>
+          </figure>
+        </section>
+        <section class="findings">
+          <h2>Vad testerna visade</h2>
+          <p>
+            Skillnaden mellan två närliggande tecken och ett långt hopp genom
+            alfabetet blev central. En enda hastighet fungerar inte självklart
+            för båda uppgifterna. En deltagare hade också svårt att upptäcka hur
+            man raderar ett tecken.
+          </p>
+          <p>
+            Rapporten föreslår en kort introduktion där användaren får öva på
+            att välja och radera. Ett nästa test skulle kunna skilja på korta
+            och långa förflyttningar och mäta både tid och fel. Studien visar
+            vilka delar som behöver utvecklas, men avgör inte om metoden är
+            snabbare än ett virtuellt tangentbord.
+          </p>
+        </section>
+        <section id="rapport">
+          <b>MAMN40 · 26 sidor</b>
+          <h2>Projektrapport</h2>
+          <details data-pages="26" data-code="MAMN40">
+            <summary>Läs hela rapporten</summary>
+            <div class="reader">
+              <div class="tools">
+                <button class="prev">← Föregående</button
+                ><label
+                  >Sida
+                  <select aria-label="Välj sida"></select>
+                  av 26</label
+                ><button class="next">Nästa →</button>
+              </div>
+              <div class="paper"><img alt="Rapportsida" /></div>
+              <button class="zoom" aria-pressed="false">Förstora texten</button>
+            </div>
+          </details>
+          <a
+            class="pdf-link"
+            href="../rapporter/MAMN40.pdf"
+            target="_blank"
+            rel="noopener"
+            >Öppna PDF i ny flik ↗</a
+          >
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a href="../index.html#projekt">← Alla projekt</a
+      ><a href="teams.html">Nästa projekt · Kalendern i Microsoft Teams →</a>
+    </footer>
+    <dialog aria-label="Förstorad bild">
+      <form method="dialog"><button>Stäng ×</button></form>
+      <img alt="" />
+    </dialog>
+  </body>
+</html>

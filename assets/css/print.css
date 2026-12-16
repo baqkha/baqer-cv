@@ -1,0 +1,99 @@
+/* Recruiters can print before the first scroll. */
+@page {
+  margin: 15mm;
+}
+*,
+*::before,
+*::after {
+  animation: none !important;
+  transition: none !important;
+  box-shadow: none !important;
+}
+.reveal {
+  opacity: 1;
+  transform: none;
+}
+header,
+footer,
+.actions,
+.cover,
+.intro::before,
+.portrait::before,
+.skill-icon,
+summary::after,
+details::before,
+#kontakt svg {
+  display: none;
+}
+body {
+  font-size: 10pt;
+}
+.wrap {
+  width: 100%;
+}
+.hero {
+  display: block;
+  text-align: left;
+  padding: 0 0 12pt;
+}
+.hero .bio,
+.hero aside {
+  font-size: 10pt;
+  max-width: none;
+  width: auto;
+}
+.hero aside {
+  margin-top: 8pt;
+}
+.portrait {
+  display: none;
+}
+h1 {
+  font-size: 32pt;
+  margin: 6pt 0;
+}
+h2 {
+  font-size: 21pt;
+  margin: 12pt 0;
+}
+h3,
+summary,
+#kontakt a {
+  font-size: 12pt;
+  margin: 0;
+}
+section,
+#kontakt a {
+  padding: 6pt 0;
+}
+.grid,
+.study {
+  display: block;
+}
+article,
+details {
+  break-inside: avoid;
+  padding: 6pt 0;
+  border: none;
+}
+h2,
+h3 {
+  break-after: avoid;
+}
+ul {
+  padding: 4pt 0;
+}
+li {
+  padding: 0 5pt 0 0;
+}
+.timeline {
+  border: 0;
+}
+details::details-content {
+  content-visibility: visible;
+}
+#kontakt a[href^="https"]::after {
+  content: attr(href);
+  font-size: 10pt;
+  font-weight: 400;
+}

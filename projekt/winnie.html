@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Historia med VR och AI – Baqer Khafaja</title>
+    <meta
+      name="description"
+      content="Vad händer när studenten får vara läraren? Fyra deltagare fick lära en AI-agent om Winston Churchill. Vi jämförde samma uppgift i VR och på en vanlig skärm."
+    />
+    <link rel="stylesheet" href="../assets/css/base.css" />
+    <link rel="stylesheet" href="../assets/css/motion.css" />
+    <link rel="stylesheet" href="../assets/css/projects.css" />
+    <script src="../assets/js/project.js" defer></script>
+  </head>
+  <body class="case">
+    <header>
+      <div class="bar wrap">
+        <a class="brand" href="../index.html" aria-label="Baqer Khafaja"
+          >BK<span>.</span></a
+        ><a href="../index.html#projekt">← Alla projekt</a
+        ><a href="#rapport">Rapport ↓</a>
+      </div>
+    </header>
+    <main>
+      <div class="opening">
+        <div class="wrap">
+          <div>
+            <b>LTH · MAMN15</b>
+            <h1>Historia med VR och AI</h1>
+            <p>
+              Vad händer när studenten får vara läraren? Fyra deltagare fick
+              lära en AI-agent om Winston Churchill. Vi jämförde samma uppgift i
+              VR och på en vanlig skärm.
+            </p>
+            <strong>Röstinteraktion · Unity · Blender</strong>
+          </div>
+          <aside>
+            <h2>Min roll</h2>
+            <p>
+              Jag arbetade med att utforma dialogen och användarupplevelsen. Det
+              innebar bland annat att formulera instruktioner till
+              språkmodellen, arbeta med röstinteraktionen och delta i
+              användarstudien där vi undersökte upplevelse och lärande.
+            </p>
+          </aside>
+        </div>
+      </div>
+      <div class="wrap">
+        <section class="chapter">
+          <div>
+            <h2>Att lära genom att förklara</h2>
+            <p>
+              Vi kallade agenten Winnie. Tanken var att den som förklarar ett
+              ämne för någon annan själv behöver välja ut viktiga fakta och
+              sätta dem i ett sammanhang. Vi ville se om känslan av att befinna
+              sig i samma rum som Winnie spelade någon roll.
+            </p>
+            <p>
+              Deltagarna började med ett kunskapstest. Sedan fick de fem minuter
+              på sig att läsa ett faktablad om Churchill. Därefter berättade de
+              för Winnie vad de hade lärt sig. Den ena gruppen mötte en
+              tredimensionell figur i VR. Den andra såg en bild på en
+              datorskärm.
+            </p>
+          </div>
+          <figure>
+            <a
+              class="enlarge"
+              href="../assets/images/projects/MAMN15-0.webp"
+              aria-label="Förstora bild från sida 7"
+              ><img
+                src="../assets/images/projects/MAMN15-0.webp"
+                width="1451"
+                height="1256"
+                alt="Två datorer delade på arbetet i VR. Den ena visade figuren i Unity och den andra hanterade samtalet."
+                loading="lazy"
+              /><span aria-hidden="true">＋</span></a
+            >
+            <figcaption>
+              Två datorer delade på arbetet i VR. Den ena visade figuren i Unity
+              och den andra hanterade samtalet. <b>Rapporten, s. 7</b>
+            </figcaption>
+          </figure>
+        </section>
+        <section class="chapter">
+          <div>
+            <h2>Från tal till svar</h2>
+            <p>
+              För att kunna föra ett samtal behövde Winnie både tolka tal och
+              svara med en röst. Whisper omvandlade deltagarens tal till text.
+              Ett Pythonprogram skickade texten vidare till språkmodellen via
+              Microsoft Azure och omvandlade sedan svaret till ljud med pyttsx3.
+            </p>
+            <p>
+              Genom att separera samtalet från den virtuella miljön kunde vi
+              använda samma samtalsfunktion i båda versionerna. Efter mötet fick
+              deltagarna svara på en enkät om upplevelsen och göra ett nytt
+              kunskapstest.
+            </p>
+          </div>
+          <figure>
+            <a
+              class="enlarge"
+              href="../assets/images/projects/MAMN15-1.webp"
+              aria-label="Förstora bild från sida 9"
+              ><img
+                src="../assets/images/projects/MAMN15-1.webp"
+                width="1451"
+                height="1407"
+                alt="Varje linje visar en deltagares resultat före och efter samtalet. De heldragna linjerna visar VR-gruppen och de streckade visar skärmgruppen."
+                loading="lazy"
+              /><span aria-hidden="true">＋</span></a
+            >
+            <figcaption>
+              Varje linje visar en deltagares resultat före och efter samtalet.
+              De heldragna linjerna visar VR-gruppen och de streckade visar
+              skärmgruppen. <b>Rapporten, s. 9</b>
+            </figcaption>
+          </figure>
+        </section>
+        <section class="findings">
+          <h2>Starkare närvarokänsla i VR</h2>
+          <p>
+            Alla fyra förbättrade sina testresultat. VR-gruppen började på en
+            högre nivå, men efter samtalet låg gruppernas medelvärden nära
+            varandra. Den tydligaste skillnaden i enkäten var att deltagarna i
+            VR upplevde en starkare känsla av närvaro.
+          </p>
+          <p>
+            Det är en viktig skillnad mellan upplevelse och lärande. Med fyra
+            deltagare och olika utgångslägen går det inte att avgöra om VR gav
+            bättre kunskaper än skärmversionen.
+          </p>
+        </section>
+        <section id="rapport">
+          <b>MAMN15 · 13 sidor</b>
+          <h2>Projektrapport</h2>
+          <details data-pages="13" data-code="MAMN15">
+            <summary>Läs hela rapporten</summary>
+            <div class="reader">
+              <div class="tools">
+                <button class="prev">← Föregående</button
+                ><label
+                  >Sida
+                  <select aria-label="Välj sida"></select>
+                  av 13</label
+                ><button class="next">Nästa →</button>
+              </div>
+              <div class="paper"><img alt="Rapportsida" /></div>
+              <button class="zoom" aria-pressed="false">Förstora texten</button>
+            </div>
+          </details>
+          <a
+            class="pdf-link"
+            href="../rapporter/MAMN15.pdf"
+            target="_blank"
+            rel="noopener"
+            >Öppna PDF i ny flik ↗</a
+          >
+        </section>
+      </div>
+    </main>
+    <footer class="wrap">
+      <a href="../index.html#projekt">← Alla projekt</a
+      ><a href="arenalink.html">Nästa projekt · ArenaLink →</a>
+    </footer>
+    <dialog aria-label="Förstorad bild">
+      <form method="dialog"><button>Stäng ×</button></form>
+      <img alt="" />
+    </dialog>
+  </body>
+</html>
