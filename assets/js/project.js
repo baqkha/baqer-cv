@@ -99,3 +99,26 @@ if (
     observer.observe(el);
   });
 }
+
+const fullscreen = reader.querySelector(".fullscreen");
+if (document.fullscreenEnabled && reader.requestFullscreen) {
+  fullscreen.hidden = false;
+  fullscreen.onclick = async () => {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await reader.requestFullscreen();
+    } catch {
+      fullscreen.hidden = true;
+    }
+  };
+  document.addEventListener("fullscreenchange", () => {
+    fullscreen.textContent = document.fullscreenElement
+      ? "Avsluta helskärm"
+      : "Helskärm";
+  });
+}
+reader.addEventListener("keydown", (event) => {
+  if (event.target === select || paper.classList.contains("zoomed")) return;
+  if (event.key === "ArrowLeft") previous.click();
+  if (event.key === "ArrowRight") next.click();
+});

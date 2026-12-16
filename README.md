@@ -30,3 +30,9 @@ Varje fil i `projekt/` är en egen fallstudie. Bilderna finns i `assets/images/p
 På mobilen och när portfolion öppnas direkt från disken visas en sida i taget. På en webbserver kan större skärmar med inbyggt PDF-stöd också visa dokumentet direkt. Länken till hela PDF-filen finns alltid kvar.
 
 Kör `node tests/projects.cjs` med samma inställningar som för portfoliotestet. Ange `PORTFOLIO_URL` med en lokal webbadress för att även testa den inbyggda PDF-visaren.
+
+## Rekryterarens väg genom portfolion
+
+`node tests/recruiter.cjs` testar att kontaktknapparna syns, att projekten går att nå från kompetenser och att besökaren hittar tillbaka till rätt projektkort. Ange `PORTFOLIO_URL` för att testa den publicerade versionen. Adresskopieringen testas med ett simulerat urklipp.
+
+`assets/css/portfolio.css` innehåller gemensamma stilar för navigering, projektlänkar och läsverktyg. Vid byte av webbadress behöver även kanoniska länkar, delningsmetadata och `sitemap.xml` uppdateras.

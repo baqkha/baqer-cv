@@ -1,0 +1,354 @@
+/* Shared navigation and reading controls */
+[hidden] {
+  display: none !important;
+}
+:root {
+  --gold: #895914;
+  --soft: #faf7f1;
+  scroll-padding-top: 80px;
+}
+.skip {
+  position: fixed;
+  top: -160px;
+  left: 1rem;
+  background: white;
+  padding: 12px;
+  z-index: 10;
+}
+.skip:focus {
+  top: 8px;
+}
+nav a {
+  position: relative;
+  padding-block: 12px;
+}
+nav a:after {
+  position: absolute;
+  content: "";
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transition: transform 0.23s;
+}
+nav a[aria-current],
+.evidence:hover {
+  color: var(--gold);
+}
+nav a[aria-current]:after,
+nav a:hover:after {
+  transform: scaleX(1);
+}
+.hero {
+  padding-block: 46px;
+  row-gap: 24px;
+}
+.hero .bio {
+  max-width: 29em;
+  line-height: 1.55;
+}
+.portrait {
+  width: min(28vw, 330px);
+}
+.evidence,
+.download {
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.evidence {
+  margin-top: 14px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.evidence:hover,
+.download:hover,
+.case footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+#kompetenser article {
+  padding-bottom: 18px;
+}
+#kompetenser ul {
+  margin-top: 0;
+  margin-bottom: auto;
+}
+#other-projects {
+  margin-top: 22px;
+}
+#other-projects .cover {
+  height: 142px;
+}
+#other-projects img {
+  height: 142px;
+}
+.project-card:target {
+  border-color: #b8843f;
+}
+#more-projects,
+#copy-email {
+  display: block;
+  padding: 12px 18px;
+  font:
+    600 14px/1.4 -apple-system,
+    Arial,
+    sans-serif;
+  background: white;
+  border-radius: 28px;
+  color: var(--ink);
+  border: 1px solid #ccb994;
+}
+#more-projects {
+  margin: 24px auto 0;
+}
+#more-projects:hover,
+#copy-email:hover {
+  background: #f9ecd4;
+}
+#kontakt {
+  background: linear-gradient(115deg, #fcf8f2, #f8efdf);
+}
+.email-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  border-top: 1px solid #e1d7c6;
+}
+#kontakt .email-row a {
+  border: 0;
+  gap: 12px;
+}
+#kontakt a:hover svg {
+  transform: translate(2px, -2px);
+}
+.actions a:active,
+button:active {
+  transform: scale(0.97);
+}
+.takeaway {
+  margin: 36px 0 0;
+  display: flex;
+  align-items: baseline;
+  gap: 26px;
+  padding: 20px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: #fffcf6;
+}
+.takeaway b {
+  white-space: nowrap;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.case .takeaway p {
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 74ch;
+}
+.case .chapter {
+  padding-block: 52px;
+}
+.case .findings {
+  max-width: 66ch;
+}
+.invitation {
+  text-align: center;
+  background: var(--ink);
+  color: white;
+  padding: 40px 18px;
+  border-radius: 18px;
+  margin: 36px auto;
+}
+.invitation p {
+  color: #f6ead7;
+}
+.case .invitation h2 {
+  margin-bottom: 10px;
+}
+.invitation div {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.invitation a {
+  border: 1px solid #f3d9ae;
+  border-radius: 32px;
+  padding: 10px 20px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.invitation a:first-child {
+  color: var(--ink);
+  background: #f3d9ae;
+}
+.invitation a:hover {
+  color: var(--ink);
+  background: white;
+}
+.reader-options {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.reader:fullscreen {
+  overflow: auto;
+  background: var(--soft);
+  padding: 10px;
+}
+.reader:fullscreen .paper {
+  max-height: calc(100dvh - 180px);
+}
+.download {
+  margin: 12px 16px 0;
+}
+.case .bar a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+.case footer a {
+  min-height: 44px;
+}
+@media (min-width: 741px) and (max-width: 900px) {
+  .project-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .project-card {
+    padding: 0 14px 14px;
+    overflow-wrap: anywhere;
+  }
+  .cover {
+    margin-inline: -14px;
+  }
+  .project-card h3 {
+    font-size: 20px;
+  }
+  nav {
+    gap: 16px;
+  }
+}
+@media (max-width: 740px) {
+  :root {
+    scroll-padding-top: 68px;
+  }
+  .bar {
+    position: relative;
+  }
+  .menu-toggle {
+    min-width: 44px;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+  }
+  nav {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    padding: 10px 14px;
+    background: #fffefa;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 12px 30px #422b131a;
+  }
+  nav a {
+    padding: 10px 6px;
+  }
+  .hero {
+    padding-block: 26px 30px;
+    gap: 20px;
+  }
+  .portrait {
+    width: min(45vw, 184px);
+  }
+  .hero .bio {
+    font-size: 16px;
+    text-align: left;
+    max-width: 32em;
+  }
+  .actions {
+    margin-top: 18px;
+  }
+  .takeaway {
+    display: block;
+    margin-top: 24px;
+    padding: 18px;
+  }
+  .takeaway b {
+    display: block;
+    margin-bottom: 6px;
+  }
+  .case .chapter {
+    padding-block: 34px;
+  }
+  .email-row {
+    padding-bottom: 14px;
+  }
+  #kontakt .email-row a {
+    padding-bottom: 10px;
+  }
+  #other-projects .cover {
+    display: none;
+  }
+  #other-projects article {
+    padding-top: 20px;
+  }
+  .case footer {
+    gap: 8px;
+    align-items: start;
+  }
+  .case h1 {
+    font-size: clamp(35px, 10.6vw, 48px);
+  }
+}
+@media print {
+  #other-projects[hidden] {
+    display: block !important;
+  }
+  #more-projects,
+  #copy-email,
+  .invitation,
+  .reader-options,
+  .skip {
+    display: none !important;
+  }
+}
+.case h1,
+.case h2,
+.project-card h3 {
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.case p,
+.hero .bio,
+.project-card p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 740px) {
+  .menu-toggle[hidden] + nav {
+    position: static;
+  }
+  .case .bar {
+    gap: 9px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  nav a:after {
+    transition: none;
+  }
+}

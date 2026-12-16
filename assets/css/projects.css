@@ -39,10 +39,7 @@
   transition: transform 0.5s;
 }
 
-.project-card:nth-child(2) img,
-.project-card:nth-child(3) img,
-.project-card:nth-child(4) img,
-.project-card:nth-child(6) img {
+.winnie img, .teams img, .watvr img, .digital-materialitet img {
   object-fit: contain;
   padding: 16px;
   filter: drop-shadow(0 6px 6px #37211122);

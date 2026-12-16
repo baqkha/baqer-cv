@@ -31,8 +31,12 @@ async function audit(browser, width) {
   await page.waitForTimeout(300);
   await snapshot("projects");
   for (let i = 0; i < (await cards.count()); i++) {
+    if (!(await cards.nth(i).isVisible()))
+      await page.locator("#more-projects").click();
     const title = await cards.nth(i).innerText();
+    const target = await cards.nth(i).getAttribute("href");
     await cards.nth(i).click();
+    await page.waitForURL("**/" + target);
     assert.equal(await page.locator("h1").innerText(), title);
     if (!i) await snapshot("case");
     if (i === 5) await snapshot("mamn50");
@@ -77,6 +81,18 @@ async function audit(browser, width) {
       throw err;
     });
     await img.evaluate((el) => el.decode());
+    if (i === 0) {
+      const fullscreen = page.locator(".fullscreen");
+      if (await fullscreen.isVisible()) {
+        await fullscreen.click();
+        await page.waitForFunction(() => !!document.fullscreenElement);
+        await fullscreen.click();
+        await page.waitForFunction(() => !document.fullscreenElement);
+      }
+      await page.locator(".paper").press("ArrowRight");
+      assert.equal(await page.locator("select").inputValue(), "2");
+      await page.locator(".paper").press("ArrowLeft");
+    }
     await page.locator(".next").click();
     assert.equal(await page.locator("select").inputValue(), "2");
     await page.selectOption("select", String(pages));
@@ -89,7 +105,8 @@ async function audit(browser, width) {
         .evaluate((el) => el.scrollWidth > el.clientWidth),
     );
     await page.locator(".prev").click();
-    await page.locator('header a[href$="#projekt"]').click();
+    await page.locator('header a[href*="#projekt-"]').click();
+    await page.waitForURL("**/index.html#projekt-*");
     console.log(width, code, pages);
   }
   assert.deepEqual(errors, []);

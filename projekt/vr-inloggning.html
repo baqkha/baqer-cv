@@ -12,17 +12,43 @@
     <link rel="stylesheet" href="../assets/css/motion.css" />
     <link rel="stylesheet" href="../assets/css/projects.css" />
     <script src="../assets/js/project.js" defer></script>
+    <link rel="icon" href="../assets/images/bk.svg" type="image/svg+xml" />
+    <link
+      rel="canonical"
+      href="https://baqkha.github.io/baqer-cv/projekt/vr-inloggning.html"
+    />
+    <meta
+      property="og:url"
+      content="https://baqkha.github.io/baqer-cv/projekt/vr-inloggning.html"
+    />
+    <meta property="og:title" content="Inloggning i VR – Baqer Khafaja" />
+    <meta
+      property="og:description"
+      content="Hur skriver man ett lösenord när tangentbordet svävar i luften? Vi undersökte om det går att välja tecken genom att röra handen över fyra zoner."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="sv_SE" />
+    <meta
+      property="og:image"
+      content="https://baqkha.github.io/baqer-cv/assets/images/portfolio.jpg"
+    />
+    <meta
+      property="og:image:alt"
+      content="Baqer Khafaja – IT-support, programmering och UX-design"
+    />
+    <link rel="stylesheet" href="../assets/css/portfolio.css" />
   </head>
   <body class="case">
+    <a class="skip" href="#innehall">Till innehållet</a>
     <header>
       <div class="bar wrap">
         <a class="brand" href="../index.html" aria-label="Baqer Khafaja"
           >BK<span>.</span></a
-        ><a href="../index.html#projekt">← Alla projekt</a
+        ><a href="../index.html#projekt-vr-inloggning">← Alla projekt</a
         ><a href="#rapport">Rapport ↓</a>
       </div>
     </header>
-    <main>
+    <main id="innehall" tabindex="-1">
       <div class="opening">
         <div class="wrap">
           <div>
@@ -47,6 +73,13 @@
         </div>
       </div>
       <div class="wrap">
+        <div class="takeaway">
+          <b>I korthet</b>
+          <p>
+            Deltagarna hade olika behov. En känslig styrning gav felval, medan
+            långa hopp i alfabetet tog för mycket tid för andra.
+          </p>
+        </div>
         <section class="chapter">
           <div>
             <h2>Från tangentbord till rörelse</h2>
@@ -150,8 +183,19 @@
                   av 26</label
                 ><button class="next">Nästa →</button>
               </div>
-              <div class="paper"><img alt="Rapportsida" /></div>
-              <button class="zoom" aria-pressed="false">Förstora texten</button>
+              <div class="reader-options">
+                <button class="zoom" aria-pressed="false">
+                  Förstora texten</button
+                ><button class="fullscreen" hidden>Helskärm</button>
+              </div>
+              <div
+                class="paper"
+                tabindex="0"
+                role="region"
+                aria-label="Dokumentsida"
+              >
+                <img alt="Rapportsida" />
+              </div>
             </div>
           </details>
           <a
@@ -161,12 +205,24 @@
             rel="noopener"
             >Öppna PDF i ny flik ↗</a
           >
+          <a class="download" href="../rapporter/MAMN40.pdf" download
+            >Ladda ner PDF ↓</a
+          >
         </section>
       </div>
+      <section class="invitation">
+        <h2>Vill du veta mer?</h2>
+        <p>Jag berättar gärna mer om min roll i projektet.</p>
+        <div>
+          <a href="mailto:baqerk@icloud.com">Kontakta mig</a
+          ><a href="https://www.linkedin.com/in/baqer-khafaja/">LinkedIn ↗</a>
+        </div>
+      </section>
     </main>
     <footer class="wrap">
-      <a href="../index.html#projekt">← Alla projekt</a
-      ><a href="teams.html">Nästa projekt · Kalendern i Microsoft Teams →</a>
+      <a href="arenalink.html">← Föregående projekt</a
+      ><a href="../index.html#projekt-vr-inloggning">Alla projekt</a
+      ><a href="teams.html">Nästa projekt →</a>
     </footer>
     <dialog aria-label="Förstorad bild">
       <form method="dialog"><button>Stäng ×</button></form>

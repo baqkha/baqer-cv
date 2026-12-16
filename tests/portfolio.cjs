@@ -2,7 +2,9 @@ const assert = require("node:assert/strict");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
 const { chromium } = require(process.env.PLAYWRIGHT_CORE || "playwright-core");
-const url = pathToFileURL(path.resolve(__dirname, "../index.html")).href;
+const url =
+  process.env.PORTFOLIO_URL ||
+  pathToFileURL(path.resolve(__dirname, "../index.html")).href;
 
 async function audit(browser, width) {
   const mobile = width <= 740;
@@ -49,7 +51,13 @@ async function audit(browser, width) {
     await page.keyboard.press("Escape");
     assert.equal(await menu.getAttribute("aria-expanded"), "false");
   }
-  for (const id of ["kompetenser", "projekt", "erfarenhet", "kontakt"]) {
+  for (const id of [
+    "kompetenser",
+    "projekt",
+    "erfarenhet",
+    "utbildning",
+    "kontakt",
+  ]) {
     if (mobile) await menu.click();
     await page.locator('nav a[href="#' + id + '"]').click();
     await page.waitForTimeout(width === 1440 ? 1650 : 100);
