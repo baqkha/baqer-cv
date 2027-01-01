@@ -74,8 +74,8 @@ async function audit(browser, width) {
       assert.equal(await section.locator("article").count(), 8);
       const sites = section.locator(".web-projects a");
       assert.deepEqual(
-        await sites.evaluateAll((links) => links.map((a) => a.href)),
-        ["https://www.leadnavet.se/", "https://www.autopainthalmstad.se/"],
+        await sites.evaluateAll((links) => links.map((a) => a.getAttribute("href"))),
+        ["projekt/leadnavet.html", "projekt/autopaint-halmstad.html"],
       );
       assert.equal(await section.locator(".web-projects b").filter({ hasText: /2026/ }).count(), 2);
     }

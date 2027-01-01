@@ -10,10 +10,27 @@
 .web-projects p {
   margin-bottom: auto;
 }
-.web-projects a {
-  justify-content: space-between;
-  overflow-wrap: anywhere;
-  gap: 8px;
+.web-projects article {
+  position: relative;
+  padding: 0 24px 24px;
+}
+.web-cover {
+  width: calc(100% + 48px);
+  height: auto;
+  margin: 0 -24px 22px;
+  border-bottom: 1px solid var(--line);
+}
+.web-projects h3 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.web-projects article:is(:hover, :focus-within, :target) {
+  border-color: #b8843f;
+  box-shadow: 0 10px 24px #75450812;
+}
+.web-projects .read {
+  font-size: 15px;
 }
 .course-title {
   margin: 36px 0 20px;
@@ -23,9 +40,7 @@
     grid-template-columns: 1fr;
     gap: 16px;
   }
-  .web-projects article {
-    padding: 20px;
-  }
+
 }
 
 /* Course projects */
@@ -416,4 +431,74 @@ dialog form {
 #rapport details > button {
   display: block;
   margin: auto;
+}
+
+/* Archived web projects */
+.web-case .chapter {
+  grid-template-columns: minmax(0, 0.83fr) minmax(0, 1.17fr);
+  gap: 5%;
+}
+.web-case .chapter h2 {
+  margin-top: 10px;
+}
+.web-case .chapter:nth-child(2) {
+  grid-template-columns: minmax(0, 1.17fr) minmax(0, 0.83fr);
+}
+.web-case .chapter:nth-child(2) .examples {
+  order: -1;
+}
+.examples {
+  min-width: 0;
+}
+.examples .enlarge {
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 6px 22px #3a28130d;
+}
+.examples .enlarge img {
+  max-height: 510px;
+}
+.examples img[width="390"] {
+  width: auto;
+  max-width: 100%;
+  margin: auto;
+}
+.view-switch {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.view-switch button {
+  min-height: 44px;
+  padding: 8px 16px;
+  font-weight: 600;
+}
+.view-switch button[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+.archive-note {
+  padding: 20px 0;
+  font-size: 14px;
+  color: #62584b;
+}
+@media (max-width: 900px) {
+  .web-case .chapter,
+  .web-case .chapter:nth-child(2) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+  .web-case .chapter:nth-child(2) .examples {
+    order: initial;
+  }
+}
+@media print {
+  .view-switch {
+    display: none;
+  }
+  .examples figure[hidden] {
+    display: block;
+  }
 }

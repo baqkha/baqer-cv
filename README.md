@@ -27,7 +27,7 @@ Arbetsflödet i `.github/workflows/cloudflare-pages.yml` skickar endast `index.h
 
 GitHub Pages kan publicera samma webbplats från roten på `main` när funktionen är aktiverad. Cloudflare fortsätter att fungera när GitHub Pages stängs av.
 
-Håll personliga CV-filer utanför webbplatsen. De två externa webbprojekten länkas direkt från `index.html`.
+Håll personliga CV-filer utanför webbplatsen. Webbprojekten har egna sidor i `projekt/` med lokala skärmbilder i `assets/images/webb/`. Kör `node tests/websites.cjs` för att testa dem med de externa domänerna blockerade.
 
 ## Projektsidor
 
