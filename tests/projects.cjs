@@ -36,7 +36,7 @@ async function audit(browser, width) {
     const title = await cards.nth(i).innerText();
     const target = await cards.nth(i).getAttribute("href");
     await cards.nth(i).click();
-    await page.waitForURL("**/" + target);
+    await page.waitForURL((url) => url.pathname.endsWith("/" + target.replace(/\.html$/, "")) || url.pathname.endsWith("/" + target));
     assert.equal(await page.locator("h1").innerText(), title);
     if (!i) await snapshot("case");
     if (i === 5) await snapshot("mamn50");
@@ -106,7 +106,7 @@ async function audit(browser, width) {
     );
     await page.locator(".prev").click();
     await page.locator('header a[href*="#projekt-"]').click();
-    await page.waitForURL("**/index.html#projekt-*");
+    await page.waitForURL((url) => url.hash.startsWith("#projekt-"));
     console.log(width, code, pages);
   }
   assert.deepEqual(errors, []);

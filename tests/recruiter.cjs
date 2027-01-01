@@ -52,10 +52,10 @@ const home =
         .pop()
         .split(".")[0];
       await link.click();
-      await page.waitForURL("**/" + slug + ".html");
+      await page.waitForURL((url) => url.pathname.replace(/\.html$/, "").endsWith("/" + slug));
       assert.equal(await page.locator("a[href^='mailto:']").count(), 1);
       await page.locator("header a[href*='#projekt-']").click();
-      await page.waitForURL("**/index.html#projekt-" + slug);
+      await page.waitForURL((url) => url.hash === "#projekt-" + slug);
       await page.waitForFunction(() => {
         const el = document.querySelector(location.hash + " h3");
         return (

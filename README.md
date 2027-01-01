@@ -21,7 +21,17 @@ Om `playwright-core` redan finns installerat kan du köra `node tests/portfolio.
 
 ## Publicera
 
-Lägg `index.html` och katalogerna `assets/`, `projekt/` och `rapporter/` i samma rotkatalog på GitHub Pages. Alla lokala länkar är relativa.
+Webbplatsen publiceras på https://baqer-cv.pages.dev/ med Cloudflare Pages Direct Upload. GitHub-arkivet är privat. En push till GitHub uppdaterar inte webbplatsen.
+
+Från projektets rot, efter att ändringarna har sparats i Git och testats:
+
+```sh
+out=$(mktemp -d)
+git archive HEAD index.html 404.html sitemap.xml assets projekt rapporter | tar -xf - -C "$out"
+npx wrangler pages deploy "$out" --project-name baqer-cv --branch main
+```
+
+Håll personliga CV-filer utanför webbplatsen. De två externa webbprojekten länkas direkt från `index.html`.
 
 ## Projektsidor
 

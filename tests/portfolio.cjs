@@ -70,8 +70,15 @@ async function audit(browser, width) {
       id + " top " + top,
     );
     await snapshot(id);
-    if (id === "projekt")
-      assert.equal(await section.locator("article").count(), 6);
+    if (id === "projekt") {
+      assert.equal(await section.locator("article").count(), 8);
+      const sites = section.locator(".web-projects a");
+      assert.deepEqual(
+        await sites.evaluateAll((links) => links.map((a) => a.href)),
+        ["https://www.leadnavet.se/", "https://www.autopainthalmstad.se/"],
+      );
+      assert.equal(await section.locator(".web-projects b").filter({ hasText: /2026/ }).count(), 2);
+    }
     if (id === "erfarenhet") {
       const older = section.locator("details").nth(2);
       await older.locator("summary").press("Enter");

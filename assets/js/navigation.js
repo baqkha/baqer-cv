@@ -46,8 +46,8 @@ function expandProjects(open) {
   more.hidden = !compact.matches;
   more.setAttribute("aria-expanded", String(!extra.hidden));
   more.textContent = extra.hidden
-    ? "Visa alla 6 projekt"
-    : "Visa färre projekt";
+    ? "Visa alla 6 LTH-projekt"
+    : "Visa färre LTH-projekt";
 }
 function restoreCard() {
   const card = document.getElementById(location.hash.slice(1));
