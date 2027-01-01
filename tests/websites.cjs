@@ -18,14 +18,21 @@ async function check(browser, width, js = true) {
   page.setDefaultTimeout(9500);
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  page.on("requestfailed", (r) => errors.push(r.url()));
+  page.on("requestfailed", (r) => errors.push([r.url(), r.failure()?.errorText]));
   page.on("response", (r) => { if (r.status() >= 400) errors.push(r.url()); });
   await page.route(/https?:\/\/[^/]*(leadnavet|autopainthalmstad)\.se\//, r => r.abort());
   await page.goto(home + "#projekt");
   for (const [slug, title, external] of projects) {
-    await page.locator("#projekt-" + slug + " a").click();
+    const card = page.locator("#projekt-" + slug);
+    await card.scrollIntoViewIfNeeded();
+    await card.locator("img").evaluate(el => el.decode());
+    await page.waitForLoadState("networkidle");
+    await card.locator("a").click();
     assert.equal(await page.locator("h1").innerText(), title);
     assert.equal(await page.locator(".opening a").getAttribute("href"), external);
+    // Wait for the deferred gallery script before counting visible screenshots.
+    await page.waitForLoadState("domcontentloaded");
+    if (js) await page.locator(".view-switch").first().waitFor();
     assert.equal(await page.locator("figure").count(), 5);
     assert.equal(await page.locator("figure:visible").count(), js ? 3 : 5);
     for (const group of await page.locator(".examples").all()) {
@@ -53,6 +60,7 @@ async function check(browser, width, js = true) {
         }
       }
     }
+    await page.waitForLoadState("networkidle");
     await page.locator("header a[href*='#projekt-']").click();
     await page.waitForURL(url => url.hash === "#projekt-" + slug);
   }
