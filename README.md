@@ -21,15 +21,11 @@ Om `playwright-core` redan finns installerat kan du köra `node tests/portfolio.
 
 ## Publicera
 
-Webbplatsen publiceras på https://baqer-cv.pages.dev/ med Cloudflare Pages Direct Upload. GitHub-arkivet är privat. En push till GitHub uppdaterar inte webbplatsen.
+Varje push till `main` publicerar webbplatsen på https://baqer-cv.pages.dev/ via GitHub Actions. Arbetsflödet fungerar även när arkivet är privat. Under **Actions → Publish Cloudflare Pages** kan du följa publiceringen eller starta om den manuellt på `main`.
 
-Från projektets rot, efter att ändringarna har sparats i Git och testats:
+Arbetsflödet i `.github/workflows/cloudflare-pages.yml` skickar endast `index.html`, `404.html`, `sitemap.xml`, `assets/`, `projekt/` och `rapporter/`. Kontouppgifterna sparas i GitHub Actions som `CLOUDFLARE_ACCOUNT_ID` och `CLOUDFLARE_API_TOKEN`. Vid byte av token behövs behörigheten Cloudflare Pages – Edit för rätt konto.
 
-```sh
-out=$(mktemp -d)
-git archive HEAD index.html 404.html sitemap.xml assets projekt rapporter | tar -xf - -C "$out"
-npx wrangler pages deploy "$out" --project-name baqer-cv --branch main
-```
+GitHub Pages kan publicera samma webbplats från roten på `main` när funktionen är aktiverad. Cloudflare fortsätter att fungera när GitHub Pages stängs av.
 
 Håll personliga CV-filer utanför webbplatsen. De två externa webbprojekten länkas direkt från `index.html`.
 
